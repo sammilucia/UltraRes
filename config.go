@@ -3,27 +3,78 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 
 	"github.com/sammilucia/resolution-changer/displayManager"
 )
 
+// configPath returns the path to config.ini in %APPDATA%\UltraRes\.
+// On first run, if no config exists there but one exists next to the exe,
+// it copies it over (migration from older versions).
+func configPath() string {
+	appData := os.Getenv("APPDATA")
+	if appData == "" {
+		// fallback to exe directory
+		return "config.ini"
+	}
+
+	dir := filepath.Join(appData, "UltraRes")
+	dest := filepath.Join(dir, "config.ini")
+
+	// if config already exists in appdata, use it
+	if _, err := os.Stat(dest); err == nil {
+		return dest
+	}
+
+	// create the directory
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		slog.Warn("failed to create appdata config dir, using local", "err", err)
+		return "config.ini"
+	}
+
+	// try to migrate from exe-local config.ini
+	exePath, err := os.Executable()
+	if err == nil {
+		localConfig := filepath.Join(filepath.Dir(exePath), "config.ini")
+		if src, err := os.Open(localConfig); err == nil {
+			defer src.Close()
+			if dst, err := os.Create(dest); err == nil {
+				defer dst.Close()
+				io.Copy(dst, src)
+				slog.Info("migrated config.ini to appdata", "path", dest)
+				return dest
+			}
+		}
+	}
+
+	// no existing config anywhere — return appdata path (will be created on first save)
+	return dest
+}
+
 type ResolutionConfig struct {
 	Resolution displayManager.Resolution
-	Hotkey     string
+	Triggers   string // comma-separated exe names, or "default"
 }
 
 type RefreshRateConfig struct {
-	Rate   displayManager.RefreshRate
-	Hotkey string
+	Rate     displayManager.RefreshRate
+	Triggers string
 }
 
 type AppConfig struct {
 	Resolutions  []ResolutionConfig
 	RefreshRates []RefreshRateConfig
+	HDR          []HDRConfig
+}
+
+type HDRConfig struct {
+	Enabled  bool   // true = HDR On, false = HDR Off
+	Triggers string
 }
 
 func loadConfig(path string) (AppConfig, error) {
@@ -62,8 +113,9 @@ func loadConfig(path string) (AppConfig, error) {
 
 		switch currentSection {
 		case "Resolutions":
-			// format: 2560x1600 = Ctrl+F1
-			value, hotkey := splitKeyValue(line)
+			// format: 2560x1600 = default
+			// format: 2560x1440 = cyberpunk2077.exe, game2.exe
+			value, triggers := splitKeyValue(line)
 			parts := strings.Split(value, "x")
 			if len(parts) != 2 {
 				slog.Warn("invalid resolution line", "line", line)
@@ -80,20 +132,41 @@ func loadConfig(path string) (AppConfig, error) {
 					Width:  uint32(w),
 					Height: uint32(h),
 				},
-				Hotkey: hotkey,
+				Triggers: triggers,
 			})
 
 		case "RefreshRates":
-			// format: 240 = Alt+F1
-			value, hotkey := splitKeyValue(line)
+			// format: 240 = default
+			// format: 60 = vlc.exe
+			value, triggers := splitKeyValue(line)
 			hz, err := strconv.Atoi(strings.TrimSpace(value))
 			if err != nil {
 				slog.Warn("invalid refresh rate", "line", line)
 				continue
 			}
 			cfg.RefreshRates = append(cfg.RefreshRates, RefreshRateConfig{
-				Rate:   displayManager.RefreshRate(hz),
-				Hotkey: hotkey,
+				Rate:     displayManager.RefreshRate(hz),
+				Triggers: triggers,
+			})
+
+		case "HDR":
+			// format: on = default
+			// format: off = game.exe
+			value, triggers := splitKeyValue(line)
+			value = strings.ToLower(strings.TrimSpace(value))
+			var enabled bool
+			switch value {
+			case "on":
+				enabled = true
+			case "off":
+				enabled = false
+			default:
+				slog.Warn("invalid HDR value (use 'on' or 'off')", "line", line)
+				continue
+			}
+			cfg.HDR = append(cfg.HDR, HDRConfig{
+				Enabled:  enabled,
+				Triggers: triggers,
 			})
 		default:
 			// ignore other sections
@@ -107,9 +180,8 @@ func loadConfig(path string) (AppConfig, error) {
 	return cfg, nil
 }
 
-// splitKeyValue splits "2560x1600 = Ctrl+F1" into ("2560x1600", "Ctrl+F1")
-// If no "=" is present, returns (line, "")
-func splitKeyValue(line string) (value, hotkey string) {
+// splitKeyValue splits "2560x1600 = default" into ("2560x1600", "default")
+func splitKeyValue(line string) (value, triggers string) {
 	if idx := strings.Index(line, "="); idx != -1 {
 		return strings.TrimSpace(line[:idx]), strings.TrimSpace(line[idx+1:])
 	}

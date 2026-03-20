@@ -2,11 +2,11 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 ; Non-commercial use only
 
-#define MyAppName "Resolution Changer"
-#define MyAppVersion "0.5.0"
-#define MyAppPublisher "BanAaron, SammiLucia"
-#define MyAppURL "https://github.com/sammilucia/resolution-changer"
-#define MyAppExeName "resolution-changer.exe"
+#define MyAppName "UltraRes"
+#define MyAppVersion "0.8.1"
+#define MyAppPublisher "SammiLucia, BanAaron"
+#define MyAppURL "https://theultraplace.com/"
+#define MyAppExeName "ultrares.exe"
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.

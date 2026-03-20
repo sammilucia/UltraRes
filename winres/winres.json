@@ -10,10 +10,10 @@
     "#1": {
       "0409": {
         "identity": {
-          "name": "Resolution Changer",
-          "version": "0.5.0"
+          "name": "UltraRes",
+          "version": "0.7.0"
         },
-        "description": "Resolution Changer",
+        "description": "UltraRes",
         "minimum-os": "win7",
         "execution-level": "as invoker",
         "ui-access": false,
@@ -27,7 +27,7 @@
         "printer-driver-isolation": false,
         "gdi-scaling": false,
         "segment-heap": false,
-        "use-common-controls-v6": false
+        "use-common-controls-v6": true
       }
     }
   },
@@ -35,22 +35,22 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "0.5.0",
-          "product_version": "0.5.0"
+          "file_version": "0.7.0",
+          "product_version": "0.7.0"
         },
         "info": {
           "0409": {
             "Comments": "",
             "CompanyName": "",
-            "FileDescription": "Resolution Changer",
-            "FileVersion": "0.5.0",
-            "InternalName": "resolution-changer",
+            "FileDescription": "UltraRes",
+            "FileVersion": "0.7.0",
+            "InternalName": "ultrares",
             "LegalCopyright": "",
             "LegalTrademarks": "",
-            "OriginalFilename": "resolution-changer.exe",
+            "OriginalFilename": "ultrares.exe",
             "PrivateBuild": "",
-            "ProductName": "Resolution Changer",
-            "ProductVersion": "0.5.0",
+            "ProductName": "UltraRes",
+            "ProductVersion": "0.7.0",
             "SpecialBuild": ""
           }
         }
