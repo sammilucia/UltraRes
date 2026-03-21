@@ -26,7 +26,7 @@ After each option, type the exe names you'd like to use that setting (comma sepa
 
 Type 'default' to specify what to use when those exes _aren't_ running. E.g:
 
-<img width="728" height="964" alt="Screenshot 2026-03-21 015855" src="https://github.com/user-attachments/assets/09da0559-29e9-498e-b9e7-d6b642bb9462" />
+<img width="728" height="1028" alt="image" src="https://github.com/user-attachments/assets/7295a6e5-37ef-4003-afaf-d44e6c9a8738" />
 
 ## Installing
 
