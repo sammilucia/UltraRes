@@ -7,11 +7,13 @@ Elegantly, automatically changes the display based on what exe's are running. Cu
 - Color profile
 
 A popup at the bottom of the screen shows what changed:
+
 <img width="2559" height="1599" alt="Screenshot 2026-03-21 012744" src="https://github.com/user-attachments/assets/06ed154b-0587-4fc1-bfbe-b5329b428d74" />
 
 ## Quick changes
 
 Right-click the tray icon to change the res / refresh / HDR / color profile:
+
 <img width="453" height="276" alt="Screenshot 2026-03-21 015913" src="https://github.com/user-attachments/assets/ee30f762-24d0-49b6-b421-e43cfbdb628f" />
 
 ## Settings
