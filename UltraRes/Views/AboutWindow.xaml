@@ -1,0 +1,39 @@
+<ui:FluentWindow
+    x:Class="UltraRes.Views.AboutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="About UltraRes"
+    Icon="pack://application:,,,/Assets/icon.ico"
+    Width="340" Height="220"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    ExtendsContentIntoTitleBar="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="About UltraRes" ShowMaximize="False" ShowMinimize="False" />
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,26,0,0">
+            <TextBlock Text="UltraRes v1.0.0-rc1"
+                       HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBlock Text="by SammiLucia"
+                       Opacity="0.7" HorizontalAlignment="Center" Margin="0,0,0,16" />
+
+            <ui:HyperlinkButton Content="theultraplace.com"
+                                NavigateUri="https://theultraplace.com/"
+                                HorizontalAlignment="Center" Margin="0,0,0,4" />
+            <ui:HyperlinkButton Content="github.com/sammilucia/UltraRes"
+                                NavigateUri="https://github.com/sammilucia/UltraRes"
+                                HorizontalAlignment="Center" />
+
+            <ui:Button Appearance="Primary" Content="OK"
+                       HorizontalAlignment="Center" Margin="0,20,0,0"
+                       Width="80" Click="Ok_Click" />
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>

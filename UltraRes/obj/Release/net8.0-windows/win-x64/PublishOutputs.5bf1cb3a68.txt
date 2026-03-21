@@ -1,0 +1,6 @@
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\UltraRes.exe
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\UltraRes.dll
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\UltraRes.deps.json
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\UltraRes.runtimeconfig.json
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\UltraRes.pdb
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\publish\Wpf.Ui.dll

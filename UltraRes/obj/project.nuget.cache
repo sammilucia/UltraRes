@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "f36nfV+6DVw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Penny Parsec\\git\\UltraRes\\UltraRes\\UltraRes.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Penny Parsec\\.nuget\\packages\\wpf-ui\\3.0.5\\wpf-ui.3.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,29 @@
+<Window
+    x:Class="UltraRes.Views.OsdWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent"
+    Topmost="True"
+    ShowInTaskbar="False"
+    ShowActivated="False"
+    Focusable="False"
+    IsHitTestVisible="False"
+    SizeToContent="WidthAndHeight"
+    WindowStartupLocation="Manual">
+
+    <Border x:Name="Container"
+            Background="#DD2C2C2C"
+            CornerRadius="8"
+            Padding="20,10"
+            MinWidth="160"
+            HorizontalAlignment="Center">
+        <TextBlock x:Name="MessageText"
+                   Foreground="#F0F0F0"
+                   FontSize="14"
+                   FontWeight="Medium"
+                   TextAlignment="Center"
+                   HorizontalAlignment="Center" />
+    </Border>
+</Window>

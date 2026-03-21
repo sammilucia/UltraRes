@@ -1,30 +1,23 @@
-# Resolution Changer
+# UltraRes
 
-A simple system tray app to quickly switch between display resolutions and refresh rates.
+Elegantly and automatically changes the display based on what exe's are running. Currently controls:
+- Resolution
+- Refresh rate
+- HDR On/Off
+- Color profile
 
-## How it Works
+## Quick changes
 
-Right click to open the menu and select the desired resolution.
+Right-click the tray icon to change the res / refresh / HDR / color profile.
 
-![A screenshot of the resolution changer UI. Shows possible resolutions and refresh rates.](assets/demo.png
-"Resolution Changer UI")
+## Settings
 
-You can click the tray icon to switch between the current and previously selected resolution.
+Double-click the tray icon to open settings (or right-click > Settings).
 
-## Install
-1. clone the repo
-    ```shell
-    git clone git@github.com:BanAaron/resolution-changer.git
-    ```
-2. change directory
-    ```shell
-    cd resolution-changer
-    ```
-3. go build
-    ```shell
-    go build -ldflags -H=windowsgui
-    ```
-4. run the `.exe`
-   ```shell
-   .\resolution-changer.exe
-   ```
+You can add as many resolutions and refresh rates as your PC has.
+
+After each option, type the exe names you want for that option (comma separated). Type 'default' to specify what to switch to when those exe's aren't running.
+
+## Installing
+
+Download the installer and run.

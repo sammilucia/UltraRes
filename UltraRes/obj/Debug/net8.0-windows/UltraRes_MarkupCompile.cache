@@ -1,0 +1,20 @@
+﻿UltraRes
+1.0.0.0
+
+winexe
+C#
+.cs
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\
+UltraRes
+none
+false
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\App.xaml
+4907632691
+
+13-954851181
+207-1584205250
+Views\AboutWindow.xaml;Views\OsdWindow.xaml;Views\PickerWindow.xaml;Views\SettingsWindow.xaml;
+
+False
+
