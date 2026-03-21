@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {
-      "UltraRes/1.0.0-rc1": {
+      "UltraRes/1.0.0-rc2": {
         "dependencies": {
           "WPF-UI": "3.0.5"
         },
@@ -25,7 +25,7 @@
     }
   },
   "libraries": {
-    "UltraRes/1.0.0-rc1": {
+    "UltraRes/1.0.0-rc2": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

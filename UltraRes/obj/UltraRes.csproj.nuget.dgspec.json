@@ -5,7 +5,7 @@
   },
   "projects": {
     "C:\\Users\\Penny Parsec\\git\\UltraRes\\UltraRes\\UltraRes.csproj": {
-      "version": "1.0.0-rc1",
+      "version": "1.0.0-rc2",
       "restore": {
         "projectUniqueName": "C:\\Users\\Penny Parsec\\git\\UltraRes\\UltraRes\\UltraRes.csproj",
         "projectName": "UltraRes",
@@ -71,6 +71,11 @@
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.419/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
         }
       }
     }

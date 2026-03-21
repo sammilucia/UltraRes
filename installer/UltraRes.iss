@@ -2,7 +2,7 @@
 ; Non-commercial use only
 
 #define MyAppName "UltraRes"
-#define MyAppVersion "1.0.0-rc1"
+#define MyAppVersion "1.0.0_rc2"
 #define MyAppPublisher "SammiLucia"
 #define MyAppURL "https://theultraplace.com/"
 #define MyAppExeName "UltraRes.exe"

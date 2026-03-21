@@ -28,3 +28,5 @@ C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\UltraRes.ge
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\ref\UltraRes.dll
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\Views\OsdWindow.baml
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\Views\OsdWindow.g.cs
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\Controls\ChipTextBox.baml
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Debug\net8.0-windows\Controls\ChipTextBox.g.cs

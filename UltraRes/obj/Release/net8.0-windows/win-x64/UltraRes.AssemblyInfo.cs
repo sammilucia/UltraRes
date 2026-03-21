@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UltraRes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0-rc1+a3972365b5cae958cf173cb555f682e1dc41029c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0-rc2+e17bcdbfe6344f7fed0e2ca5f593e97db0c8049f")]
 [assembly: System.Reflection.AssemblyProductAttribute("UltraRes")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UltraRes")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

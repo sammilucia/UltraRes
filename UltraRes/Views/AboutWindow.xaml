@@ -19,7 +19,7 @@
         <ui:TitleBar Grid.Row="0" Title="About UltraRes" ShowMaximize="False" ShowMinimize="False" />
 
         <StackPanel Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,26,0,0">
-            <TextBlock Text="UltraRes v1.0.0-rc1"
+            <TextBlock Text="UltraRes v1.0.0_rc2"
                        HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,4" />
             <TextBlock Text="by SammiLucia"
                        Opacity="0.7" HorizontalAlignment="Center" Margin="0,0,0,16" />

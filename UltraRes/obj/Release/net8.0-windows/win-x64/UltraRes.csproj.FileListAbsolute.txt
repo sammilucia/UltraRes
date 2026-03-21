@@ -28,3 +28,5 @@ C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\r
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\UltraRes.pdb
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\UltraRes.genruntimeconfig.cache
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\ref\UltraRes.dll
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\Controls\ChipTextBox.baml
+C:\Users\Penny Parsec\git\UltraRes\UltraRes\obj\Release\net8.0-windows\win-x64\Controls\ChipTextBox.g.cs

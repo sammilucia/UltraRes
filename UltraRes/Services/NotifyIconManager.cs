@@ -8,7 +8,7 @@ namespace UltraRes.Services;
 public class NotifyIconManager : IDisposable
 {
     private const string AppName = "UltraRes";
-    private const string AppVersion = "v1.0.0-rc1";
+    private const string AppVersion = "v1.0.0_rc2";
 
     private static bool _isDarkMode;
 

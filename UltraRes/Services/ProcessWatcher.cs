@@ -11,6 +11,13 @@ public class ProcessWatcher : IDisposable
 
     private AppConfig _config = new();
 
+    /// <summary>
+    /// Accumulated set of all process names seen since app launch (e.g. "chrome.exe").
+    /// Used by the settings UI for autocomplete suggestions.
+    /// </summary>
+    public static IReadOnlyCollection<string> RunningProcessNames => _knownProcessNames;
+    private static readonly HashSet<string> _knownProcessNames = new(StringComparer.OrdinalIgnoreCase);
+
     public void Start(AppConfig config)
     {
         _config = config;
@@ -27,6 +34,8 @@ public class ProcessWatcher : IDisposable
     {
         var cfg = _config;
         var running = GetRunningProcesses();
+        foreach (var name in running)
+            _knownProcessNames.Add(name);
 
         // Build defaults and triggers from config
         DisplayManager.Resolution? defaultRes = null;

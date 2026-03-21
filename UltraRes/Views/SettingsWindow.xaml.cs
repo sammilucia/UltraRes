@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Wpf.Ui.Controls;
+using UltraRes.Controls;
 using UltraRes.Models;
 using UltraRes.Services;
 
@@ -52,7 +53,7 @@ public partial class SettingsWindow : FluentWindow
     private void AddResolutionRow(uint w, uint h, string triggers)
     {
         var label = $"{w}x{h} [{DisplayManager.AspectRatio(w, h)}]";
-        var row = MakeRow(label, triggers, 150);
+        var row = MakeRow(label, triggers, 150, ResolutionPanel);
         var btn = MakeRemoveButton();
         btn.Click += (_, _) => { ResolutionPanel.Children.Remove(row); };
         ((Grid)row).Children.Add(btn);
@@ -62,7 +63,7 @@ public partial class SettingsWindow : FluentWindow
 
     private void AddRefreshRateRow(uint rate, string triggers)
     {
-        var row = MakeRow($"{rate} Hz", triggers, 150);
+        var row = MakeRow($"{rate} Hz", triggers, 150, RefreshRatePanel);
         var btn = MakeRemoveButton();
         btn.Click += (_, _) => { RefreshRatePanel.Children.Remove(row); };
         ((Grid)row).Children.Add(btn);
@@ -72,13 +73,13 @@ public partial class SettingsWindow : FluentWindow
 
     private void AddHdrRow(bool enabled, string triggers)
     {
-        var row = MakeRow(enabled ? "HDR On" : "HDR Off", triggers, 150);
+        var row = MakeRow(enabled ? "HDR On" : "HDR Off", triggers, 150, HdrPanel);
         HdrPanel.Children.Add(row);
     }
 
     private void AddColorProfileRow(string profileName, string triggers)
     {
-        var row = MakeRow(profileName, triggers, 200);
+        var row = MakeRow(profileName, triggers, 200, ColorProfilePanel);
         var btn = MakeRemoveButton();
         btn.Click += (_, _) => { ColorProfilePanel.Children.Remove(row); };
         ((Grid)row).Children.Add(btn);
@@ -88,7 +89,7 @@ public partial class SettingsWindow : FluentWindow
 
     // ── Helpers ──
 
-    private static Grid MakeRow(string label, string triggers, int labelWidth)
+    private static Grid MakeRow(string label, string triggers, int labelWidth, StackPanel groupPanel)
     {
         var grid = new Grid { Margin = new Thickness(0, 4, 0, 4) };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(labelWidth) });
@@ -104,14 +105,32 @@ public partial class SettingsWindow : FluentWindow
         grid.Children.Add(tb);
         Grid.SetColumn(tb, 0);
 
-        var box = new System.Windows.Controls.TextBox
+        var chipBox = new ChipTextBox
         {
-            Text = triggers,
             Margin = new Thickness(8, 0, 8, 0),
-            VerticalAlignment = VerticalAlignment.Center
+            VerticalAlignment = VerticalAlignment.Center,
+            Suggestions = ProcessWatcher.RunningProcessNames,
         };
-        grid.Children.Add(box);
-        Grid.SetColumn(box, 1);
+        chipBox.Text = triggers;
+
+        // When a chip is added, remove it from all other rows in the same group
+        chipBox.ChipAdded += addedText =>
+        {
+            foreach (UIElement child in groupPanel.Children)
+            {
+                if (child is Grid g)
+                {
+                    foreach (UIElement gc in g.Children)
+                    {
+                        if (gc is ChipTextBox other && other != chipBox)
+                            other.RemoveChipByText(addedText);
+                    }
+                }
+            }
+        };
+
+        grid.Children.Add(chipBox);
+        Grid.SetColumn(chipBox, 1);
 
         grid.Tag = label; // store label for parsing later
         return grid;
@@ -137,7 +156,6 @@ public partial class SettingsWindow : FluentWindow
     private static void InsertBeforePlusButton(StackPanel panel, UIElement row)
     {
         int idx = panel.Children.Count > 0 ? panel.Children.Count - 1 : 0;
-        // insert before the + button if it exists
         if (panel.Children.Count > 0 && panel.Children[^1] is Wpf.Ui.Controls.Button)
             panel.Children.Insert(idx, row);
         else
@@ -148,8 +166,8 @@ public partial class SettingsWindow : FluentWindow
     {
         foreach (UIElement child in row.Children)
         {
-            if (child is System.Windows.Controls.TextBox tb)
-                return tb.Text;
+            if (child is ChipTextBox chip)
+                return chip.Text;
         }
         return "";
     }

@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET8_0;NETCOREAPP
 C:\Users\Penny Parsec\git\UltraRes\UltraRes\App.xaml
-4907632691
+5-731430251
 
-13-954851181
+14-458784040
 207-1584205250
-Views\AboutWindow.xaml;Views\OsdWindow.xaml;Views\PickerWindow.xaml;Views\SettingsWindow.xaml;
+Controls\ChipTextBox.xaml;Views\AboutWindow.xaml;Views\OsdWindow.xaml;Views\PickerWindow.xaml;Views\SettingsWindow.xaml;
 
 False
 
