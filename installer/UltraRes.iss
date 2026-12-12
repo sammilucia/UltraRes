@@ -1,5 +1,5 @@
 ; UltraRes Inno Setup Script
-; Non-commercial use only
+; MIT License
 
 #define MyAppName "UltraRes"
 #define MyAppVersion "1.0.0_rc2"
@@ -35,6 +35,8 @@ Name: "startup"; Description: "Start {#MyAppName} with Windows"; GroupDescriptio
 
 [Files]
 Source: "..\UltraRes\bin\Release\net8.0-windows\win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+; Scaling overlay (C++, built with CMake into OverlayHost\build)
+Source: "..\OverlayHost\build\Release\OverlayHost.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
