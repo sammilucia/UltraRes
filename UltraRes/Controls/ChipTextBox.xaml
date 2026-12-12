@@ -33,6 +33,7 @@
                 <ListBox x:Name="SuggestList"
                          BorderThickness="0" Background="Transparent"
                          MouseDoubleClick="SuggestList_MouseDoubleClick"
+                         PreviewMouseLeftButtonUp="SuggestList_PreviewMouseLeftButtonUp"
                          PreviewKeyDown="SuggestList_PreviewKeyDown"
                          SelectionChanged="SuggestList_SelectionChanged" />
             </Border>

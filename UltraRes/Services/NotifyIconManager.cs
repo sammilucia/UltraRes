@@ -13,7 +13,6 @@ public class NotifyIconManager : IDisposable
     private static bool _isDarkMode;
 
     private WinForms.NotifyIcon? _trayIcon;
-    private WinForms.Timer? _pollTimer;
     private WinForms.Timer? _displayTimer;
     private AppConfig _config = new();
 
@@ -21,6 +20,9 @@ public class NotifyIconManager : IDisposable
     private uint _currentRate;
     private bool _currentHdr;
     private string? _currentColorProfile;
+
+    // Task 13.2: Overlay status tracking
+    private string _overlayStatusText = "Scaling Overlay: Idle";
 
     public void Initialize(AppConfig config)
     {
@@ -63,9 +65,8 @@ public class NotifyIconManager : IDisposable
 
         BuildContextMenu();
 
-        _pollTimer = new WinForms.Timer { Interval = 1000 };
-        _pollTimer.Tick += (_, _) => App.Watcher.Poll();
-        _pollTimer.Start();
+        // ProcessWatcher now handles its own timing via WMI events or internal fallback timer.
+        // No _pollTimer needed here.
 
         _displayTimer = new WinForms.Timer { Interval = 2000 };
         _displayTimer.Tick += (_, _) => PollDisplayState();
@@ -93,6 +94,13 @@ public class NotifyIconManager : IDisposable
             _currentColorProfile = cp;
             BuildContextMenu();
         };
+
+        // Task 13.2: Subscribe to overlay lifecycle events
+        if (App.OverlayManager is not null)
+        {
+            App.OverlayManager.StatusChanged += OnOverlayStatusChanged;
+            App.OverlayManager.ErrorOccurred += OnOverlayError;
+        }
     }
 
     private static string NormProfileName(string? s)
@@ -107,6 +115,43 @@ public class NotifyIconManager : IDisposable
             _currentRate = di.Value.RefreshRate;
         }
         BuildContextMenu();
+    }
+
+    // Task 13.2: Overlay event handlers
+    private void OnOverlayStatusChanged(string status)
+    {
+        System.Windows.Application.Current?.Dispatcher.InvokeAsync(() =>
+        {
+            UpdateOverlayStatusText();
+            BuildContextMenu();
+        });
+    }
+
+    private void OnOverlayError(string error)
+    {
+        System.Windows.Application.Current?.Dispatcher.InvokeAsync(() =>
+        {
+            _overlayStatusText = $"Scaling Overlay: Error — {error}";
+            BuildContextMenu();
+        });
+    }
+
+    private void UpdateOverlayStatusText()
+    {
+        var mgr = App.OverlayManager;
+        if (mgr is null || !mgr.IsOverlayActive || mgr.ActiveProfile is null)
+        {
+            _overlayStatusText = "Scaling Overlay: Idle";
+            return;
+        }
+
+        var profile = mgr.ActiveProfile;
+        var mode = profile.Mode.ToString();
+        var factor = profile.Mode != Models.ScalingMode.PixelPerfect
+            ? $" {ScalingMath.GetScalingFactorLabel(profile.Factor)}"
+            : "";
+        var triggers = string.IsNullOrEmpty(profile.Triggers) ? "" : $" → {profile.Triggers}";
+        _overlayStatusText = $"Scaling: {mode}{factor}{triggers}";
     }
 
     private void BuildContextMenu()
@@ -201,6 +246,14 @@ public class NotifyIconManager : IDisposable
         if (_config.ColorProfiles.Count > 0)
             menu.Items.Add(new WinForms.ToolStripSeparator());
 
+        // ── Scaling Overlay (Task 13.2) ──
+        var overlayItem = new WinForms.ToolStripMenuItem(_overlayStatusText)
+        {
+            Enabled = false // Informational only, not clickable
+        };
+        menu.Items.Add(overlayItem);
+        menu.Items.Add(new WinForms.ToolStripSeparator());
+
         // ── Settings / About / Exit ──
         var settingsItem = new WinForms.ToolStripMenuItem("Settings...");
         settingsItem.Click += (_, _) => ShowSettingsWindow();
@@ -224,17 +277,27 @@ public class NotifyIconManager : IDisposable
             _trayIcon.ContextMenuStrip = menu;
     }
 
+    private SettingsWindow? _settingsWindow;
+
     private void ShowSettingsWindow()
     {
-        var win = new SettingsWindow(_config);
-        if (win.ShowDialog() == true && win.ResultConfig != null)
+        // Single-instance: if already open, just activate it
+        if (_settingsWindow is { IsLoaded: true })
         {
-            _config = win.ResultConfig;
+            _settingsWindow.Activate();
+            return;
+        }
+
+        _settingsWindow = new SettingsWindow(_config);
+        if (_settingsWindow.ShowDialog() == true && _settingsWindow.ResultConfig != null)
+        {
+            _config = _settingsWindow.ResultConfig;
             App.Config = _config;
             ConfigService.Save(App.ConfigPath, _config);
             App.Watcher.UpdateConfig(_config);
             BuildContextMenu();
         }
+        _settingsWindow = null;
     }
 
     private void ShowAboutWindow()
@@ -278,7 +341,6 @@ public class NotifyIconManager : IDisposable
 
     public void Dispose()
     {
-        _pollTimer?.Stop();
         _displayTimer?.Stop();
         if (_trayIcon != null)
         {

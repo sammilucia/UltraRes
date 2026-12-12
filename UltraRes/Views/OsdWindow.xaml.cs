@@ -8,6 +8,7 @@ public partial class OsdWindow : Window
 {
     private static OsdWindow? _current;
     private readonly DispatcherTimer _closeTimer;
+    private bool _persistent;
 
     private OsdWindow(string message)
     {
@@ -26,12 +27,24 @@ public partial class OsdWindow : Window
     {
         base.OnContentRendered(e);
         PositionBottomCenter();
-        _closeTimer.Start();
+        if (!_persistent)
+            _closeTimer.Start();
     }
 
     private void PositionBottomCenter()
     {
         var screen = SystemParameters.WorkArea;
+
+        // While a game is redirected, the primary display is the (invisible)
+        // virtual one — show on the physical display instead
+        if (Services.DisplayManager.ManagedDeviceName is { } device &&
+            Services.DisplayManager.GetDisplayBounds(device) is { } bounds)
+        {
+            var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+            screen = new Rect(bounds.X / dpi.DpiScaleX, bounds.Y / dpi.DpiScaleY,
+                              bounds.Width / dpi.DpiScaleX, bounds.Height / dpi.DpiScaleY);
+        }
+
         Left = (screen.Width - ActualWidth) / 2 + screen.Left;
         Top = screen.Bottom - ActualHeight - 48;
     }
@@ -50,13 +63,47 @@ public partial class OsdWindow : Window
     public static void Show(List<string> changes)
     {
         if (changes.Count == 0) return;
+        Show(string.Join("  ·  ", changes));
+    }
 
+    /// <summary>
+    /// Shows a timed OSD message that auto-closes after 2 seconds.
+    /// </summary>
+    public static void Show(string message)
+    {
         Application.Current?.Dispatcher.BeginInvoke(() =>
         {
             _current?.Close();
-            var win = new OsdWindow(string.Join("  ·  ", changes));
+            var win = new OsdWindow(message);
             _current = win;
             win.Show();
+        });
+    }
+
+    /// <summary>
+    /// Shows a persistent OSD message that stays visible until dismissed via <see cref="Dismiss"/>.
+    /// The auto-close timer is not started.
+    /// </summary>
+    public static void ShowPersistent(string message)
+    {
+        Application.Current?.Dispatcher.BeginInvoke(() =>
+        {
+            _current?.Close();
+            var win = new OsdWindow(message);
+            win._persistent = true;
+            _current = win;
+            win.Show();
+        });
+    }
+
+    /// <summary>
+    /// Dismisses the current OSD (persistent or timed) immediately with a fade-out.
+    /// </summary>
+    public static void Dismiss()
+    {
+        Application.Current?.Dispatcher.BeginInvoke(() =>
+        {
+            _current?.FadeOut();
         });
     }
 }

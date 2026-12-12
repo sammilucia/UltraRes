@@ -1,0 +1,7 @@
+; Module definition file for UltraRes Virtual Display Driver (UMDF)
+LIBRARY UltraResVDD
+
+EXPORTS
+    DriverEntry
+    DllMain
+    FxDriverEntryUm

@@ -1,0 +1,78 @@
+;
+; UltraResVDD.inf — IddCx UMDF Virtual Display Driver for UltraRes
+; Based on MttVDD (Virtual-Display-Driver) proven INF structure.
+;
+; Copyright (c) SammiLucia — MIT License
+;
+
+[Version]
+PnpLockdown = 1
+Signature   = "$Windows NT$"
+ClassGUID   = {4D36E968-E325-11CE-BFC1-08002BE10318}
+Class       = Display
+ClassVer    = 2.0
+Provider    = %ManufacturerName%
+CatalogFile = UltraResVDD.cat
+DriverVer   = 03/26/2026,1.0.0.0
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceName% = UltraResVDD_Install, Root\UltraResVDD
+
+[SourceDisksFiles]
+UltraResVDD.dll = 1
+
+[SourceDisksNames]
+1 = %DiskName%
+
+; =================== UMDF Device ==================================
+
+[UltraResVDD_Install.NT]
+CopyFiles = UMDriverCopy
+
+[UltraResVDD_Install.NT.hw]
+AddReg = UltraResVDD_HardwareDeviceSettings
+
+[UltraResVDD_HardwareDeviceSettings]
+HKR,, "UpperFilters", %REG_MULTI_SZ%, "IndirectKmd"
+HKR, "WUDF", "DeviceGroupId", %REG_SZ%, "UltraResVDDGroup"
+
+[UltraResVDD_Install.NT.Services]
+AddService = WUDFRd,0x000001fa,WUDFRD_ServiceInstall
+
+[UltraResVDD_Install.NT.Wdf]
+UmdfService      = UltraResVDD,UltraResVDD_UMDF
+UmdfServiceOrder = UltraResVDD
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[UltraResVDD_UMDF]
+UmdfLibraryVersion = 2.25.0
+ServiceBinary      = %12%\UMDF\UltraResVDD.dll
+UmdfExtensions     = IddCx0102
+
+[WUDFRD_ServiceInstall]
+DisplayName   = %WudfRdDisplayName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[DestinationDirs]
+UMDriverCopy = 12,UMDF ; copy to drivers\umdf
+
+[UMDriverCopy]
+UltraResVDD.dll
+
+; =================== Strings ==================================
+
+[Strings]
+ManufacturerName    = "SammiLucia"
+DiskName            = "UltraRes Virtual Display Driver Installation Disk"
+WudfRdDisplayName   = "Windows Driver Foundation - User-mode Driver Framework Reflector"
+DeviceName          = "UltraRes Virtual Display"
+REG_MULTI_SZ        = 0x00010000
+REG_SZ              = 0x00000000
+REG_EXPAND_SZ       = 0x00020000
+REG_DWORD           = 0x00010001

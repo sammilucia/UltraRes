@@ -3,6 +3,15 @@ bin/
 obj/
 publish/
 
+# C++ OverlayHost build (CMake generated)
+OverlayHost/build/
+
+# VDD driver build artifacts and staging
+VirtualDisplayDriver/Release/
+VirtualDisplayDriver/x64/
+VirtualDisplayDriver/stage/
+VirtualDisplayDriver/*.log
+
 # User/IDE files
 *.user
 *.suo

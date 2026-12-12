@@ -237,12 +237,16 @@ public partial class ChipTextBox : UserControl
             .Take(10)
             .ToList();
 
-        // Always include "default" if it matches
-        if ("default".StartsWith(filter, StringComparison.OrdinalIgnoreCase)
-            && !_chips.Contains("default", StringComparer.OrdinalIgnoreCase)
-            && !matches.Contains("default", StringComparer.OrdinalIgnoreCase))
+        // Always include special keywords if they match the filter
+        string[] specialKeywords = ["default", "plugged-in", "battery"];
+        foreach (var keyword in specialKeywords)
         {
-            matches.Insert(0, "default");
+            if (keyword.StartsWith(filter, StringComparison.OrdinalIgnoreCase)
+                && !_chips.Contains(keyword, StringComparer.OrdinalIgnoreCase)
+                && !matches.Contains(keyword, StringComparer.OrdinalIgnoreCase))
+            {
+                matches.Insert(0, keyword);
+            }
         }
 
         if (matches.Count == 0)
@@ -258,6 +262,16 @@ public partial class ChipTextBox : UserControl
     private void SuggestList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         AcceptSuggestion();
+    }
+
+    private void SuggestList_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        // Single-click to accept a suggestion (the item is selected on MouseDown)
+        if (SuggestList.SelectedItem is string)
+        {
+            // Use Dispatcher to let the selection settle before accepting
+            Dispatcher.InvokeAsync(AcceptSuggestion, System.Windows.Threading.DispatcherPriority.Input);
+        }
     }
 
     private void SuggestList_PreviewKeyDown(object sender, KeyEventArgs e)
